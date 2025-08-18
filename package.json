@@ -1,0 +1,43 @@
+{
+  "name": "health-scan-mobile",
+  "version": "1.0.0",
+  "description": "HealthScan - 移动端营养成分识别应用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",                   // 启动HTTP服务器
+    "start:https": "node server-https.js",       // 启动HTTPS服务器
+    "dev": "nodemon server.js",                  // 开发模式（HTTP, 自动重启）
+    "dev:https": "nodemon server-https.js",      // 开发模式（HTTPS, 自动重启）
+    "build": "npm run build:react",              // 构建前端
+    "build:react": "npx babel health_scan_chat_gpt_vision_react_demo.jsx --out-file public/app.js --presets=@babel/preset-react",
+    "setup": "npm install && npm run build",     // 一键安装 + 构建
+    "cert": "./create-cert.sh",                  // 生成本地证书
+    "config": "node setup-api.js",               // API 配置
+    "config:api": "node setup-api.js"
+  },
+
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "node-fetch": "^2.7.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.0",
+    "@babel/preset-react": "^7.22.15",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "health",
+    "nutrition",
+    "ocr",
+    "mobile",
+    "react",
+    "speech-recognition",
+    "ai",
+    "multi-model"
+  ]
+  "author": "Kiki",
+  "license": "MIT"
+}
